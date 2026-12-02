@@ -45,7 +45,7 @@ raw_args="$(lsinitrd /lib/modules/${KERNEL_VERSION}/initramfs.img | grep '^Argum
 stock_arguments=$(echo "$raw_args" | sed "s/'//g")
 echo "Dracut arguments: $stock_arguments"
 
-env DRACUT_NO_XATTR=1 dracut --kver "$KERNEL_VERSION" $stock_arguments /lib/modules/${KERNEL_VERSION}/initramfs.img
+env DRACUT_NO_XATTR=1 dracut --tmpdir /tmp --kver "$KERNEL_VERSION" $stock_arguments /lib/modules/${KERNEL_VERSION}/initramfs.img
 
 bootc container lint
 EOF
